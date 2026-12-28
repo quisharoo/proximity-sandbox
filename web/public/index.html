@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0a10">
+<meta property="og:title" content="Don't Wake It">
+<meta property="og:description" content="Five questions, one dark house, and something that hunts by sound. Play with a friend.">
+<title>Don't Wake It</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports":{"three":"/three/three.module.js"}}</script>
+<script type="module" src="/main.js"></script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud" hidden>
+  <div id="top"><b id="clock">5:00</b><span id="score"></span><span id="room"></span></div>
+  <div id="question" hidden></div>
+  <div id="toast" role="status"></div>
+  <div id="dot"></div>
+  <div id="noise" aria-label="How loud you are"><i></i></div>
+  <button id="use" hidden></button>
+  <button id="menu" aria-label="Menu">II</button>
+  <div id="stick" hidden><i></i></div>
+  <div id="hurt"></div>
+</div>
+
+<main id="screen">
+  <section id="title">
+    <h1>Don't Wake It</h1>
+    <p>Answer five questions in a dark house. The answers are in other rooms. Something in the cellar hunts by sound.</p>
+    <label>Your name <input id="name" maxlength="16" autocomplete="nickname" placeholder="Player"></label>
+    <button id="go" class="main">Play with a friend</button>
+    <p class="small">Uses your microphone. Your voice goes straight to your friends and isn't recorded. Wear headphones.</p>
+  </section>
+
+  <section id="lobby" hidden>
+    <h2 id="result" hidden></h2>
+    <p id="detail" hidden></p>
+    <button id="share">Send the link</button>
+    <ul id="people"></ul>
+    <div id="mic"><span id="micText"></span><div id="meter"><i></i></div>
+      <label class="small" id="gainRow">Mic sensitivity <input id="gain" type="range" min="0.3" max="4" step="0.1"></label></div>
+    <details><summary>How to play</summary>
+      <ul>
+        <li>Questions are on the walls. Read one out.</li>
+        <li>Find the right answer on a table in another room, and carry it back.</li>
+        <li>You only hear each other up close. Louder voices carry further.</li>
+        <li><b>It's blind.</b> It comes to loud voices and running feet. Stand still and shut up.</li>
+        <li>A wrong answer makes a racket. Being caught costs 15 seconds.</li>
+        <li>After five right answers, get everyone out the front door.</li>
+      </ul>
+      <p id="keys"></p>
+    </details>
+    <button id="start" class="main">Start</button>
+  </section>
+
+  <section id="pause" hidden>
+    <h2>Paused for you only</h2>
+    <button id="resume" class="main">Back to the house</button>
+    <button id="mute">Mute my mic</button>
+    <label>Look speed <input id="look" type="range" min="0.4" max="2.5" step="0.1"></label>
+    <button id="quit">Leave the game</button>
+  </section>
+
+  <p id="message" role="alert"></p>
+</main>
+</body>
+</html>
