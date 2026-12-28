@@ -7,10 +7,14 @@ import { chromium, devices } from 'playwright';
 import { path } from '../shared/map.js';
 
 mkdirSync('test-output', { recursive: true });
-const server = spawn(process.execPath, ['server/index.js'], { env: { ...process.env, PORT: '0', HOST: '127.0.0.1', ICE_SERVERS: '[]' } });
-server.stderr.pipe(process.stderr);
-process.on('exit', () => server.kill());
-const url = String((await once(server.stdout, 'data'))[0]).match(/http:\S+/)[0];
+// TARGET=https://... tests a hosted copy instead of starting one here.
+let url = process.env.TARGET, server;
+if (!url) {
+  server = spawn(process.execPath, ['server/index.js'], { env: { ...process.env, PORT: '0', HOST: '127.0.0.1', ICE_SERVERS: '[]' } });
+  server.stderr.pipe(process.stderr);
+  process.on('exit', () => server.kill());
+  url = String((await once(server.stdout, 'data'))[0]).match(/http:\S+/)[0];
+}
 const browser = await chromium.launch({ executablePath: process.env.BROWSER, args: ['--allow-loopback-in-peer-connection', '--autoplay-policy=no-user-gesture-required', '--use-angle=metal'] });
 const problems = [];
 async function open(options) {
@@ -123,4 +127,4 @@ try {
   assert.deepEqual(problems, []);
   console.log('ok');
 } catch (e) { for (const c of browser.contexts()) for (const p of c.pages()) { console.log(await p.evaluate(() => [document.getElementById('go').textContent, document.getElementById('message').textContent, dwi.voice.micProblem, dwi.voice.ctx?.state, ...[...dwi.voice.peers.values()].map(p => [p.state, p.pc.signalingState, p.pc.iceConnectionState, p.waiting.length, p.pc.localDescription?.sdp.match(/a=candidate.*/g)?.join(' | ')].join(' '))])); await shot(p, 'failed-' + browser.contexts().indexOf(c)); }
-  console.error(e, problems); process.exitCode = 1; } finally { await browser.close(); server.kill(); }
+  console.error(e, problems); process.exitCode = 1; } finally { await browser.close(); server?.kill(); }

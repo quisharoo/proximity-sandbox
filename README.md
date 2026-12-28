@@ -1,9 +1,36 @@
-# Proximity Sandbox
+# Don't Wake It
+
+A quick co-op horror quiz for 2-4 friends, in the browser on a phone or laptop.
+Questions hang in a dark house, the answers are in other rooms, you only hear each other up close, and something blind hunts by sound.
+
+**[Play it](https://dont-wake-it.onrender.com)** and wear headphones. If nobody has played for a while, the first load can take about a minute.
+
+## Work on it
+
+You need [Node](https://nodejs.org) 20 or newer.
+
+```bash
+git clone https://github.com/Quisharoo/proximity-sandbox.git
+cd proximity-sandbox/web
+npm install
+npm start
+```
+
+Then open http://localhost:8787. In two tabs you can be both players.
+
+- The game is in [`web/`](web/), and [its readme](web/README.md) says what each file does.
+- Coding with an AI tool? Open it in this folder: [`AGENTS.md`](AGENTS.md) tells it how things work here.
+- Easy first changes: add a question in `web/server/questions.js`, or change the monster's speeds at the top of `web/server/round.js`.
+- Anything that lands on `main` goes live in a minute or two, and ends any game being played.
+
+---
+
+## The earlier Mac prototype
 
 A first-person co-op test yard for 2-4 friends. Walk around, hear each other by distance, carry and throw things.
 It's an early prototype: the actual game comes later.
 
-## Install (Mac)
+### Install (Mac)
 
 1. **[Download the app](https://github.com/Quisharoo/proximity-sandbox/releases/latest/download/ProximitySandbox.zip)** and double-click the zip if it doesn't unpack by itself.
 2. Drag **Proximity Sandbox** into Applications and open it. macOS will block it, because the app isn't registered with Apple. Close the warning.
@@ -12,7 +39,7 @@ It's an early prototype: the actual game comes later.
 
 Works on Apple silicon and Intel Macs with macOS 11 or later.
 
-## Play
+### Play
 
 **Joining:** paste the invite code your friend sent you and press **Join**.
 
